@@ -16,11 +16,7 @@
       --error: #b91c1c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Arial, "Segoe UI", Roboto, Helvetica, sans-serif;
@@ -76,17 +72,8 @@
       gap: 12px;
     }
 
-    h1 {
-      font-size: 1.45rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    h1 { font-size: 1.45rem; color: var(--accent); font-weight: 700; }
+    .subtitle { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
 
     .btn-refresh {
       background: #ffffff;
@@ -99,16 +86,9 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-refresh:hover { background: var(--accent-soft); }
 
-    .btn-refresh:hover {
-      background: var(--accent-soft);
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .mode-switch { display: flex; gap: 10px; margin-bottom: 14px; }
 
     .mode-btn {
       flex: 1;
@@ -122,18 +102,13 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .mode-btn.active {
       background: linear-gradient(135deg, #1d3557 0%, #254f8c 100%);
       color: #fff;
       border-color: transparent;
     }
 
-    .search-box {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .search-box { display: flex; gap: 10px; margin-bottom: 10px; }
 
     input[type="text"] {
       flex: 1;
@@ -144,11 +119,7 @@
       font-size: 0.98rem;
       color: var(--text);
     }
-
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--accent-light);
-    }
+    input[type="text"]:focus { outline: none; border-color: var(--accent-light); }
 
     .btn-search {
       background: linear-gradient(135deg, #1d3557 0%, #254f8c 100%);
@@ -161,17 +132,9 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-search:disabled { opacity: 0.6; cursor: wait; }
 
-    .btn-search:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .helper-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
+    .helper-text { font-size: 0.86rem; color: var(--muted); margin-bottom: 20px; }
 
     .status {
       font-size: 0.94rem;
@@ -183,26 +146,10 @@
       color: #1e40af;
       display: none;
     }
+    .status.error { background: #fef2f2; color: var(--error); border-color: #fecaca; }
 
-    .status.error {
-      background: #fef2f2;
-      color: var(--error);
-      border-color: #fecaca;
-    }
-
-    .matches-title {
-      font-size: 0.98rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .match-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
+    .matches-title { font-size: 0.98rem; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
+    .match-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 
     .match-item {
       border: 1.5px solid var(--border);
@@ -219,17 +166,11 @@
       font-family: inherit;
       font-size: 0.95rem;
     }
-
-    .match-item:hover {
-      border-color: var(--accent-light);
-      background: var(--accent-soft);
-    }
-
+    .match-item:hover { border-color: var(--accent-light); background: var(--accent-soft); }
     .match-main { font-weight: 700; color: var(--text); }
     .match-sub { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
     .match-action { color: var(--accent-light); font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
 
-    /* Ficha ordenada por apartados */
     .detail-card {
       border: 1.5px solid var(--border);
       border-radius: 10px;
@@ -248,7 +189,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .detail-header h2 { font-size: 1.12rem; font-weight: 700; }
 
     .btn-back {
@@ -262,16 +202,8 @@
       cursor: pointer;
     }
 
-    .section-block {
-      padding: 16px 20px;
-    }
-
-    .section-divider {
-      border: none;
-      border-top: 2px solid #cbd5e1;
-      margin: 0 20px;
-    }
-
+    .section-block { padding: 16px 20px; }
+    .section-divider { border: none; border-top: 2px solid #cbd5e1; margin: 0 20px; }
     .section-title {
       font-size: 0.88rem;
       text-transform: uppercase;
@@ -281,41 +213,18 @@
       margin-bottom: 10px;
     }
 
-    .detail-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .detail-table tr:nth-child(even) {
-      background: #f8fafc;
-    }
-
-    .detail-table th,
-    .detail-table td {
+    .detail-table { width: 100%; border-collapse: collapse; }
+    .detail-table tr:nth-child(even) { background: #f8fafc; }
+    .detail-table th, .detail-table td {
       padding: 10px 14px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       vertical-align: top;
       font-size: 0.95rem;
     }
-
-    .detail-table tr:last-child th,
-    .detail-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .detail-table th {
-      width: 42%;
-      color: var(--accent);
-      font-weight: 700;
-      border-right: 1px solid #e2e8f0;
-    }
-
-    .detail-table td {
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .detail-table tr:last-child th, .detail-table tr:last-child td { border-bottom: none; }
+    .detail-table th { width: 42%; color: var(--accent); font-weight: 700; border-right: 1px solid #e2e8f0; }
+    .detail-table td { color: var(--text); white-space: pre-wrap; word-break: break-word; }
 
     @media (max-width: 600px) {
       .container { padding: 20px 16px; }
@@ -334,18 +243,18 @@
       <div class="header-bar">
         <div>
           <h1>Consulta de Cotizaciones</h1>
-          <div class="subtitle" id="subtitulo-estado">Listo para buscar. Los datos se consultarán al dar clic en Buscar.</div>
+          <div class="subtitle" id="subtitulo-estado">Listo para buscar.</div>
         </div>
-        <button class="btn-refresh" type="button" onclick="forzarRecarga()">Actualizar base</button>
+        <button class="btn-refresh" type="button" id="btn-actualizar">Actualizar base</button>
       </div>
     </header>
 
     <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="btn-modo-folio" onclick="cambiarModo('folio')">Buscar por Folio</button>
-      <button type="button" class="mode-btn" id="btn-modo-nombre" onclick="cambiarModo('nombre')">Buscar por Nombre</button>
+      <button type="button" class="mode-btn active" id="btn-modo-folio">Buscar por Folio</button>
+      <button type="button" class="mode-btn" id="btn-modo-nombre">Buscar por Nombre</button>
     </div>
 
-    <form class="search-box" onsubmit="ejecutarBusqueda(event)">
+    <form class="search-box" id="form-busqueda">
       <input type="text" id="campo-busqueda" placeholder="Introduce el folio de la cotización..." autocomplete="off">
       <button type="submit" class="btn-search" id="btn-buscar">Buscar</button>
     </form>
@@ -359,69 +268,6 @@
   </div>
 
   <script>
-    /* === Fondo animado === */
-    (function () {
-      const canvas = document.getElementById("bg-waves");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, t = 0;
-
-      const puntos = Array.from({ length: 40 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2 + 0.8,
-        v: Math.random() * 0.0004 + 0.00015,
-        p: Math.random() * Math.PI * 2
-      }));
-
-      function ajustar() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      window.addEventListener("resize", ajustar);
-      ajustar();
-
-      function animar() {
-        ctx.clearRect(0, 0, w, h);
-        t += 0.008;
-
-        for (let i = 0; i < 16; i++) {
-          ctx.beginPath();
-          const off = i * 9;
-          ctx.strokeStyle = "rgba(96, 165, 250, " + (0.08 + (i / 16) * 0.28) + ")";
-          ctx.lineWidth = i % 4 === 0 ? 1.5 : 0.8;
-          for (let x = 0; x <= w; x += 20) {
-            const p = x / w;
-            const y = h * 0.56
-              + Math.sin(p * 4.2 + t + i * 0.14) * (h * 0.13)
-              + Math.cos(p * 2.5 - t * 0.6 + i * 0.08) * (h * 0.06)
-              + (off - 70) * Math.sin(p * Math.PI);
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-        }
-
-        for (let i = 0; i < puntos.length; i++) {
-          const pt = puntos[i];
-          pt.x += pt.v;
-          if (pt.x > 1.05) pt.x = -0.05;
-          const glow = 0.35 + 0.45 * Math.sin(t * 2 + pt.p);
-          const px = pt.x * w;
-          const py = pt.y * h;
-          const g = ctx.createRadialGradient(px, py, 0, px, py, pt.r * 5);
-          g.addColorStop(0, "rgba(191, 219, 254, " + glow + ")");
-          g.addColorStop(1, "rgba(59, 130, 246, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(px, py, pt.r * 5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        requestAnimationFrame(animar);
-      }
-      animar();
-    })();
-
-    /* === Consulta a Google Sheets === */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdRJ5_p1bEY7p1O34aSMo81GQ_TY6969axQ8L5_myJ29AAx24SOUjXtiODE2yp8TIO/exec";
 
     let todosLosDatos = null;
@@ -430,6 +276,10 @@
 
     const campoBusqueda = document.getElementById("campo-busqueda");
     const btnBuscar = document.getElementById("btn-buscar");
+    const btnActualizar = document.getElementById("btn-actualizar");
+    const btnModoFolio = document.getElementById("btn-modo-folio");
+    const btnModoNombre = document.getElementById("btn-modo-nombre");
+    const formBusqueda = document.getElementById("form-busqueda");
     const mensajeEstado = document.getElementById("mensaje-estado");
     const subtituloEstado = document.getElementById("subtitulo-estado");
     const resultados = document.getElementById("resultados");
@@ -437,32 +287,4 @@
 
     function normalizar(texto) {
       return String(texto == null ? "" : texto)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function cambiarModo(modo) {
-      modoActual = modo;
-      document.getElementById("btn-modo-folio").classList.toggle("active", modo === "folio");
-      document.getElementById("btn-modo-nombre").classList.toggle("active", modo === "nombre");
-      if (modo === "folio") {
-        campoBusqueda.placeholder = "Introduce el folio de la cotización...";
-        textoAyuda.textContent = "Escribe el folio completo o parcial (no distingue mayúsculas ni espacios extra).";
-      } else {
-        campoBusqueda.placeholder = "Introduce el nombre y/o apellidos del paciente...";
-        textoAyuda.textContent = "Búsqueda amigable: puedes escribir solo un nombre, un apellido o ambos en cualquier orden, con o sin acentos.";
-      }
-      campoBusqueda.focus();
-    }
-
-    function mostrarMensaje(texto, esError) {
-      mensajeEstado.className = esError ? "status error" : "status";
-      mensajeEstado.style.display = "block";
-      mensajeEstado.textContent = texto;
-    }
-
-    async function obtenerDatosDesdeSheets() {
-      mostrarMensaje("Consultando registros en Google Sheets...", false
+        .normalize("NFD
