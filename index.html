@@ -229,11 +229,13 @@
     .match-sub { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
     .match-action { color: var(--accent-light); font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
 
+    /* Ficha ordenada por apartados */
     .detail-card {
       border: 1.5px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       margin-top: 8px;
+      background: #fff;
     }
 
     .detail-header {
@@ -260,17 +262,60 @@
       cursor: pointer;
     }
 
-    .detail-table { width: 100%; border-collapse: collapse; }
-    .detail-table tr:nth-child(even) { background: #f8fafc; }
-    .detail-table th, .detail-table td {
-      padding: 12px 18px;
+    .section-block {
+      padding: 16px 20px;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 2px solid #cbd5e1;
+      margin: 0 20px;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .detail-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .detail-table th,
+    .detail-table td {
+      padding: 10px 14px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       vertical-align: top;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
-    .detail-table th { width: 34%; color: var(--accent); font-weight: 700; border-right: 1px solid #e2e8f0; }
-    .detail-table td { color: var(--text); white-space: pre-wrap; word-break: break-word; }
+
+    .detail-table tr:last-child th,
+    .detail-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .detail-table th {
+      width: 42%;
+      color: var(--accent);
+      font-weight: 700;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .detail-table td {
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
 
     @media (max-width: 600px) {
       .container { padding: 20px 16px; }
@@ -376,11 +421,10 @@
       animar();
     })();
 
-    /* === Consulta a Google Sheets (solo bajo demanda al dar Buscar) === */
+    /* === Consulta a Google Sheets === */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdRJ5_p1bEY7p1O34aSMo81GQ_TY6969axQ8L5_myJ29AAx24SOUjXtiODE2yp8TIO/exec";
 
     let todosLosDatos = null;
-    let columnas = [];
     let modoActual = "folio";
     let ultimasCoincidencias = [];
 
@@ -421,178 +465,4 @@
     }
 
     async function obtenerDatosDesdeSheets() {
-      mostrarMensaje("Consultando registros en Google Sheets...", false);
-      btnBuscar.disabled = true;
-
-      try {
-        const respuesta = await fetch(SCRIPT_URL, { redirect: "follow" });
-        if (!respuesta.ok) throw new Error("Error HTTP " + respuesta.status);
-
-        const texto = await respuesta.text();
-        let datos;
-        try {
-          datos = JSON.parse(texto);
-        } catch (err) {
-          throw new Error("El script no devolvió JSON. Verifica que en Apps Script esté publicado como 'Cualquier persona'.");
-        }
-
-        if (!Array.isArray(datos)) throw new Error("Formato de datos inválido.");
-
-        todosLosDatos = datos;
-        columnas = datos.length > 0 ? Object.keys(datos[0]).filter(c => c.trim() !== "") : [];
-
-        const hora = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
-        subtituloEstado.textContent = datos.length + " registros cargados · Actualizado " + hora;
-        mensajeEstado.style.display = "none";
-        return true;
-      } catch (error) {
-        mostrarMensaje("Error al conectar con Google Sheets: " + error.message, true);
-        return false;
-      } finally {
-        btnBuscar.disabled = false;
-      }
-    }
-
-    async function forzarRecarga() {
-      todosLosDatos = null;
-      resultados.innerHTML = "";
-      await obtenerDatosDesdeSheets();
-    }
-
-    function detectarColumnas(tipo) {
-      if (tipo === "folio") {
-        const c = columnas.filter(x => /folio|id|numero|num|clave|cotizacion/.test(normalizar(x)));
-        return c.length ? c : columnas;
-      }
-      const c = columnas.filter(x => /paciente|nombre|apellido|titular|cliente/.test(normalizar(x)));
-      return c.length ? c : columnas;
-    }
-
-    async function ejecutarBusqueda(e) {
-      e.preventDefault();
-      resultados.innerHTML = "";
-
-      const consulta = normalizar(campoBusqueda.value);
-      if (!consulta) {
-        mostrarMensaje(modoActual === "folio" ? "Escribe un folio para buscar." : "Escribe el nombre o apellido del paciente.", false);
-        return;
-      }
-
-      if (todosLosDatos === null) {
-        const ok = await obtenerDatosDesdeSheets();
-        if (!ok) return;
-      }
-
-      const colsObj = detectarColumnas(modoActual);
-      const palabras = consulta.split(" ").filter(Boolean);
-
-      const coincidencias = todosLosDatos.filter(fila => {
-        const texto = normalizar(colsObj.map(col => fila[col] == null ? "" : fila[col]).join(" "));
-        return palabras.every(p => texto.includes(p));
-      });
-
-      ultimasCoincidencias = coincidencias;
-
-      if (coincidencias.length === 0) {
-        mostrarMensaje("No se encontraron cotizaciones con esos datos. Intenta solo con un apellido o parte del folio.", false);
-        return;
-      }
-
-      mensajeEstado.style.display = "none";
-      if (coincidencias.length === 1) {
-        mostrarDetalle(coincidencias[0], false);
-      } else {
-        mostrarLista(coincidencias);
-      }
-    }
-
-    function formatear(val) {
-      if (val == null || String(val).trim() === "") return "—";
-      if (typeof val === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(val)) {
-        const f = new Date(val);
-        if (!isNaN(f)) return f.toLocaleDateString("es-MX") + " " + f.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
-      }
-      return String(val);
-    }
-
-    function resumen(fila) {
-      const colNom = columnas.find(c => /paciente|nombre|titular|cliente/.test(normalizar(c))) || columnas[0];
-      const colFol = columnas.find(c => /folio|id|clave/.test(normalizar(c)));
-      const colFec = columnas.find(c => /fecha|timestamp|marca/.test(normalizar(c)));
-      const colDoc = columnas.find(c => /doctor|dr|clinica|especialista/.test(normalizar(c)));
-
-      const det = [];
-      if (colFol && fila[colFol]) det.push("Folio: " + formatear(fila[colFol]));
-      if (colFec && fila[colFec]) det.push("Fecha: " + formatear(fila[colFec]));
-      if (colDoc && fila[colDoc]) det.push("Doctor/Clínica: " + formatear(fila[colDoc]));
-
-      return { titulo: formatear(fila[colNom]), sub: det.join(" · ") || "Registro disponible" };
-    }
-
-    function mostrarLista(lista) {
-      const h = document.createElement("div");
-      h.className = "matches-title";
-      h.textContent = "Se encontraron " + lista.length + " coincidencias. Selecciona una:";
-
-      const cont = document.createElement("div");
-      cont.className = "match-list";
-
-      lista.forEach(fila => {
-        const r = resumen(fila);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "match-item";
-        btn.innerHTML = '<div><div class="match-main"></div><div class="match-sub"></div></div><div class="match-action">Ver ficha →</div>';
-        btn.querySelector(".match-main").textContent = r.titulo;
-        btn.querySelector(".match-sub").textContent = r.sub;
-        btn.onclick = () => mostrarDetalle(fila, true);
-        cont.appendChild(btn);
-      });
-
-      resultados.innerHTML = "";
-      resultados.appendChild(h);
-      resultados.appendChild(cont);
-    }
-
-    function mostrarDetalle(fila, conVolver) {
-      const r = resumen(fila);
-      const card = document.createElement("div");
-      card.className = "detail-card";
-
-      const head = document.createElement("div");
-      head.className = "detail-header";
-      const h2 = document.createElement("h2");
-      h2.textContent = r.titulo;
-      head.appendChild(h2);
-
-      if (conVolver) {
-        const back = document.createElement("button");
-        back.type = "button";
-        back.className = "btn-back";
-        back.textContent = "← Volver";
-        back.onclick = () => mostrarLista(ultimasCoincidencias);
-        head.appendChild(back);
-      }
-
-      const table = document.createElement("table");
-      table.className = "detail-table";
-
-      columnas.forEach(col => {
-        const tr = document.createElement("tr");
-        const th = document.createElement("th");
-        const td = document.createElement("td");
-        th.textContent = col;
-        td.textContent = formatear(fila[col]);
-        tr.appendChild(th);
-        tr.appendChild(td);
-        table.appendChild(tr);
-      });
-
-      card.appendChild(head);
-      card.appendChild(table);
-      resultados.innerHTML = "";
-      resultados.appendChild(card);
-    }
-  </script>
-</body>
-</html>
+      mostrarMensaje("Consultando registros en Google Sheets...", false
